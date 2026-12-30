@@ -1,0 +1,21 @@
+## Interface: 120100, 120105, 16001, 50504, 38001, 20506, 11509
+## Title: Syndicator Link
+## Title-deDE: Syndicator Link
+## Notes: Syncs Syndicator character data between two WoW accounts via addon whispers.
+## Notes-deDE: Gleicht Syndicator-Charakterdaten zwischen zwei WoW-Accounts per Addon-Whisper ab.
+## Author: Stefan
+## Version: @project-version@
+## License: MIT
+## Category-enUS: Inventory
+## Category-deDE: Inventar
+## Dependencies: Syndicator
+## OptionalDeps: Baganator
+## SavedVariables: SyndicatorLinkDB
+# CurseForge: add the line "## X-Curse-Project-ID: <id>" here once the project exists
+
+Libs\LibStub\LibStub.lua
+Libs\LibDeflate\LibDeflate.lua
+Libs\LibSerialize\LibSerialize.lua
+Locales.lua
+Core.lua
+Options.lua

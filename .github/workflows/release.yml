@@ -1,0 +1,42 @@
+name: Release
+
+# Push a tag like v0.3.2 (or v0.3.2-beta) to build the addon zip and publish it.
+#   - GitHub release:  always (uses the built-in GITHUB_TOKEN)
+#   - CurseForge:      only if the TOC has "## X-Curse-Project-ID" and the secret CF_API_KEY exists
+# Tags containing "alpha" or "beta" are published as alpha / beta, everything else as a release.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only build the zip (no upload) and attach it as a workflow artifact"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the packager needs the full history and tags
+
+      - name: Package addon
+        uses: BigWigsMods/packager@v2
+        with:
+          args: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '-d' || '' }}
+
+      - name: Keep the zip as a workflow artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SyndicatorLink
+          path: .release/*.zip

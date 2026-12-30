@@ -1,0 +1,7 @@
+Third-party libraries bundled with Syndicator Link (see the license file next to each library):
+
+- LibStub     - public domain
+- LibDeflate  - zlib License, (C) 2018-2021 Haoqian He   (Libs/LibDeflate/LICENSE.txt)
+- LibSerialize - MIT License, (C) 2020 Ross Nichols      (Libs/LibSerialize/LICENSE)
+
+Syndicator itself (by plusmouse) is NOT included. It must be installed separately.

@@ -1,0 +1,14 @@
+# Configuration for the BigWigs packager (https://github.com/BigWigsMods/packager).
+# Only the addon itself ends up in the release zip: SyndicatorLink/<addon files>.
+package-as: SyndicatorLink
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - README.md
+  - docs
+  - .github
+  - .gitignore
+  - .gitattributes

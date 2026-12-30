@@ -11,7 +11,7 @@
 ## Dependencies: Syndicator
 ## OptionalDeps: Baganator
 ## SavedVariables: SyndicatorLinkDB
-# CurseForge: add the line "## X-Curse-Project-ID: <id>" here once the project exists
+## X-Curse-Project-ID: 1814824
 
 Libs\LibStub\LibStub.lua
 Libs\LibDeflate\LibDeflate.lua
